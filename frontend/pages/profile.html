@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | Twitzy 🐦</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+        <!-- Sidebar Left -->
+        <aside class="sidebar-left">
+            <div class="logo-container">
+                <span class="logo-icon">🐦</span>
+                <span class="logo-text">Twitzy</span>
+            </div>
+
+            <nav class="nav-links">
+                <li class="nav-item">
+                    <a href="feed.html" class="nav-link">
+                        <i data-lucide="home"></i>
+                        <span class="nav-text">Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="openExplore()">
+                        <i data-lucide="hash"></i>
+                        <span class="nav-text">Explore</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" id="myProfileLink">
+                        <i data-lucide="user"></i>
+                        <span class="nav-text">Profile</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logout()">
+                        <i data-lucide="log-out"></i>
+                        <span class="nav-text">Logout</span>
+                    </a>
+                </li>
+            </nav>
+
+            <div class="user-quick-profile" id="userQuickProfile">
+                <div class="q-avatar-box">
+                    <div class="nav-avatar" id="qAvatar">?</div>
+                </div>
+                <div class="q-info">
+                    <p class="q-name" id="qName">...</p>
+                    <p class="q-handle" id="qHandle">...</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Profile -->
+        <main class="feed-content" style="padding: 0;">
+            <div class="page-title" style="margin-bottom: 0;">
+                <div style="display:flex; align-items:center; gap:20px;">
+                    <i data-lucide="arrow-left" style="cursor:pointer;" onclick="history.back()"></i>
+                    <div>
+                        <div id="pTitleName" style="font-size: 1.1rem; line-height: 1;">...</div>
+                        <div id="pTweetCount" style="font-size: 0.8rem; font-weight: 500; color: var(--text-muted);">0
+                            Tweets</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="profileHeader">
+                <div class="profile-hero">
+                    <img id="pCover" src="" class="cover-img" style="display:none;" />
+                    <div class="profile-avatar-large">
+                        <div class="nav-avatar" id="pAvatar"
+                            style="width:100%; height:100%; font-size:3rem; border:none;">?</div>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <button id="followBtn" class="btn-follow" style="display:none;"
+                        onclick="toggleFollow()">Follow</button>
+                    <button id="editBtn" class="btn-follow"
+                        style="display:none; background:transparent; color:#fff; border:1px solid var(--glass-border);"
+                        onclick="openEditModal()">Edit Profile</button>
+                </div>
+
+                <div class="profile-info">
+                    <h1 class="p-name" id="pName">...</h1>
+                    <p class="p-handle" id="pHandle">@...</p>
+                    <p class="p-bio" id="pBio">...</p>
+
+                    <div class="p-stats">
+                        <div class="p-stat">
+                            <span class="p-stat-val" id="followingCount">0</span>
+                            <span class="p-stat-label">Following</span>
+                        </div>
+                        <div class="p-stat">
+                            <span class="p-stat-val" id="followersCount">0</span>
+                            <span class="p-stat-label">Followers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-tabs" style="display:flex; border-bottom:1px solid var(--glass-border);">
+                <div class="nav-link active" style="flex:1; text-align:center; border-radius:0; padding:16px;">Tweets
+                </div>
+                <div class="nav-link" style="flex:1; text-align:center; border-radius:0; padding:16px;">Replies</div>
+            </div>
+
+            <div id="feedContainer" style="padding: 16px;">
+                <!-- User tweets will load here -->
+            </div>
+        </main>
+
+        <!-- Sidebar Right -->
+        <aside class="sidebar-right">
+            <div class="search-container">
+                <input type="text" class="glass-search" placeholder="Search Twitzy" id="searchInput"
+                    onkeyup="handleSearch(event)" />
+            </div>
+
+            <div class="trending-card">
+                <h2 class="trend-title"><i data-lucide="trending-up"></i> Trends for you</h2>
+                <div id="trendsContainer">
+                    <!-- Trends will load here -->
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editModal" class="modal-overlay" style="display:none;">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <div style="display:flex; align-items:center; gap:20px;">
+                    <button class="close-btn" onclick="closeEditModal()"><i data-lucide="x"></i></button>
+                    <h2 style="margin:0;">Edit Profile</h2>
+                </div>
+                <button class="btn-primary" onclick="saveProfile()" id="saveProfileBtn"
+                    style="padding: 8px 24px;">Save</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="edit-hero">
+                    <div class="edit-cover-drop" onclick="document.getElementById('editCoverInput').click()">
+                        <img id="editCoverPreview" src="" style="display:none;" />
+                        <div class="upload-icon"><i data-lucide="camera"></i></div>
+                    </div>
+                    <div class="edit-avatar-drop" onclick="document.getElementById('editAvatarInput').click()">
+                        <div class="nav-avatar" id="editAvatarPreview" style="width:100%; height:100%; font-size:2rem;">
+                            ?
+                        </div>
+                        <div class="upload-icon"><i data-lucide="camera"></i></div>
+                    </div>
+                    <input type="file" id="editCoverInput" hidden accept="image/*"
+                        onchange="previewEditImage(this, 'editCoverPreview')" />
+                    <input type="file" id="editAvatarInput" hidden accept="image/*"
+                        onchange="previewEditImage(this, 'editAvatarPreview')" />
+                </div>
+
+                <div class="edit-form">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="editUsername" class="glass-input" placeholder="Your name" />
+                    </div>
+                    <div class="form-group">
+                        <label>Bio</label>
+                        <textarea id="editBio" class="glass-input" rows="3"
+                            placeholder="Tell us about yourself"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comment Modal -->
+    <div id="commentModal" class="modal-overlay" style="display:none;">
+        <div class="modal-content glass-card" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2 style="margin:0;">Reply</h2>
+                <button class="close-btn" onclick="closeCommentModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body" style="padding: 20px;">
+                <div id="commentThread" style="max-height: 300px; overflow-y: auto; margin-bottom: 20px;">
+                    <!-- Existing comments will load here -->
+                </div>
+                <div class="comment-input-area">
+                    <textarea id="replyText" class="glass-input" placeholder="Tweet your reply" rows="2"></textarea>
+                    <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+                        <button class="btn-primary" onclick="postComment()" id="replyBtn">Reply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/profile.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

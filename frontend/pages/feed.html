@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feed | Twitzy 🐦</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+        <!-- Sidebar Left -->
+        <aside class="sidebar-left">
+            <div class="logo-container">
+                <span class="logo-icon">🐦</span>
+                <span class="logo-text">Twitzy</span>
+            </div>
+
+            <nav class="nav-links">
+                <li class="nav-item">
+                    <a href="feed.html" class="nav-link active">
+                        <i data-lucide="home"></i>
+                        <span class="nav-text">Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="openExplore()">
+                        <i data-lucide="hash"></i>
+                        <span class="nav-text">Explore</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" id="myProfileLink">
+                        <i data-lucide="user"></i>
+                        <span class="nav-text">Profile</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logout()">
+                        <i data-lucide="log-out"></i>
+                        <span class="nav-text">Logout</span>
+                    </a>
+                </li>
+            </nav>
+
+            <div class="user-quick-profile" id="userQuickProfile">
+                <div class="q-avatar-box">
+                    <div class="nav-avatar" id="qAvatar">?</div>
+                </div>
+                <div class="q-info">
+                    <p class="q-name" id="qName">...</p>
+                    <p class="q-handle" id="qHandle">...</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Feed -->
+        <main class="feed-content">
+            <h1 class="page-title">Home</h1>
+
+            <div class="glass-compose">
+                <div class="compose-row">
+                    <div class="nav-avatar" id="composeAvatar">?</div>
+                    <div class="compose-main">
+                        <textarea id="tweetText" class="compose-area" placeholder="What's happening?"
+                            maxlength="280"></textarea>
+
+                        <div id="imagePreview" class="preview-container">
+                            <img id="imgPreview" src="" class="preview-img" />
+                            <button class="remove-preview" onclick="clearImage()"><i data-lucide="x"></i></button>
+                        </div>
+
+                        <div class="compose-tools">
+                            <div class="tool-btns">
+                                <label class="tool-btn" for="imageInput">
+                                    <i data-lucide="image"></i>
+                                    <input type="file" id="imageInput" accept="image/*" style="display:none;"
+                                        onchange="previewImage(event)" />
+                                </label>
+                                <button class="tool-btn"><i data-lucide="smile"></i></button>
+                            </div>
+                            <button id="postBtn" class="btn-post" onclick="postTweet()">Post</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="feedContainer">
+                <!-- Tweets will load here -->
+            </div>
+        </main>
+
+        <!-- Sidebar Right -->
+        <aside class="sidebar-right">
+            <div class="search-container">
+                <input type="text" class="glass-search" placeholder="Search Twitzy" id="searchInput"
+                    onkeyup="handleSearch(event)" />
+            </div>
+
+            <div class="trending-card">
+                <h2 class="trend-title"><i data-lucide="trending-up"></i> Trends for you</h2>
+                <div id="trendsContainer">
+                    <!-- Trends will load here -->
+                </div>
+            </div>
+
+            <div class="trending-card">
+                <h2 class="trend-title">Who to follow</h2>
+                <div id="suggestionsContainer">
+                    <!-- User suggestions -->
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Comment Modal -->
+    <div id="commentModal" class="modal-overlay" style="display:none;">
+        <div class="modal-content glass-card" style="max-width: 500px;">
+            <div class="modal-header">
+                <div style="display:flex; align-items:center; gap:20px;">
+                    <h2 style="margin:0;">Reply</h2>
+                </div>
+                <button class="close-btn" onclick="closeCommentModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body" style="padding: 20px;">
+                <div id="commentThread" style="max-height: 300px; overflow-y: auto; margin-bottom: 20px;">
+                    <!-- Existing comments -->
+                </div>
+                <div class="comment-input-area">
+                    <textarea id="replyText" class="glass-input" placeholder="Tweet your reply" rows="2"></textarea>
+                    <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+                        <button class="btn-primary" onclick="postComment()" id="replyBtn"
+                            style="padding:8px 20px;">Reply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/feed.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

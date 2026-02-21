@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Twitzy</title>
+    <script>
+        // Redirect to feed if logged in, else to login
+        const token = localStorage.getItem("token");
+        window.location.href = token ? "pages/feed.html" : "pages/login.html";
+    </script>
+</head>
+
+<body></body>
+
+</html>

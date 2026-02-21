@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Twitzy 🐦</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+  <div class="auth-split">
+    <!-- Left Banner -->
+    <div class="auth-banner">
+      <div class="logo-container" style="margin-bottom: 20px;">
+        <span class="logo-icon" style="font-size: 5rem;">🐦</span>
+      </div>
+      <h1 class="logo-text" style="font-size: 4rem; margin-bottom: 20px;">Twitzy</h1>
+      <p
+        style="font-size: 1.5rem; color: var(--text-secondary); text-align: center; max-width: 400px; line-height: 1.6;">
+        Welcome back to your global conversation.
+      </p>
+    </div>
+
+    <!-- Right Form -->
+    <div class="auth-form-container">
+      <div class="auth-card-full">
+        <h2 class="auth-title">Sign in</h2>
+        <p class="auth-subtitle">Enter your details to continue where you left off.</p>
+
+        <div id="alert" class="alert alert-error"></div>
+
+        <form id="loginForm">
+          <label class="label-mini">Email</label>
+          <input id="email" class="glass-input" type="email" placeholder="you@example.com" required />
+
+          <label class="label-mini">Password</label>
+          <input id="password" class="glass-input" type="password" placeholder="••••••••" required />
+
+          <button id="submitBtn" type="submit" class="btn-auth">Sign In</button>
+        </form>
+
+        <p class="auth-footer" style="text-align: left;">
+          Don't have an account? <a href="register.html">Sign up</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/login.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+
+</html>
